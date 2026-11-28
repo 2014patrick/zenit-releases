@@ -39,4 +39,6 @@ Die Daten liegen im Ordner `Zenit-Daten` neben der EXE, bzw. in `%LOCALAPPDATA%\
 MCowBQYDK2VwAyEA/+ssOUkLFf+i9ki6uAj78PSehu8U5o12uFM/Qb5lTS4=
 ```
 
+[Datenschutzerklärung](DATENSCHUTZ.md)
+
 © 2026 Sphere Interactive
