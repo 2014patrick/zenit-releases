@@ -9,17 +9,22 @@ Dieses Repository enthält nur die veröffentlichten Versionen. Zenit holt sich 
 
 ## Herunterladen
 
-Unter **[Releases](../../releases/latest)**:
+Unter **[Releases](../../releases/latest)** (Windows 10/11):
 
-| Datei | Für |
+| Datei | Was |
 |---|---|
-| `Zenit-<Version>-x64.zip` | die meisten Windows-PCs (Intel/AMD) |
-| `Zenit-<Version>-arm64.zip` | Windows auf ARM (z.B. Snapdragon) |
+| `Zenit-Setup-x64.exe` | **Installer – empfohlen** für die meisten PCs (Intel/AMD) |
+| `Zenit-x64.exe` | Portable Version, ohne Installation |
+| `Zenit-Setup-arm64.exe` / `Zenit-arm64.exe` | dasselbe für Windows auf ARM (z.B. Snapdragon) |
+| `Zenit-<Version>-x64.zip` / `-arm64.zip` | portable EXE als ZIP |
 
-ZIP entpacken, `Zenit-x64.exe` in einen eigenen Ordner legen und starten – keine Installation nötig (Windows 10/11).
-Die Daten liegen im Ordner `Zenit-Daten` neben der EXE, bzw. in `%LOCALAPPDATA%\Zenit`, wenn die EXE in einem Sync-Ordner (Synology Drive, OneDrive …) liegt.
+**Installer:** Doppelklick, fertig – ohne Adminrechte, nur für deinen Windows-Benutzer, mit Startmenü- und Desktop-Verknüpfung. Deinstallieren über Einstellungen → Apps → Zenit (deine Daten bleiben dabei erhalten). Updates installiert Zenit selbst; geht dabei etwas schief, wird der alte Stand automatisch wiederhergestellt.
 
-**SmartScreen:** Beim allerersten Start kann Windows «Der Computer wurde durch Windows geschützt» anzeigen, weil die EXE nicht mit einem gekauften Zertifikat signiert ist → «Weitere Informationen» → «Trotzdem ausführen». Zenit entfernt danach die Download-Markierung von sich selbst; die Warnung kommt nicht wieder, und automatische Updates laufen ohne Warnung. (Tipp: vor dem Entpacken Rechtsklick aufs ZIP → Eigenschaften → «Zulassen».)
+**Portable:** `Zenit-x64.exe` irgendwo hinlegen und starten. Liegt sie in einem eigenen Ordner (z.B. auf einem USB-Stick), kommen die Daten in `Zenit-Daten` daneben. Auf dem Desktop, in Downloads, Dokumente oder in einem Sync-Ordner (Synology Drive, OneDrive …) legt Zenit keine Dateien ab, sondern nutzt `%LOCALAPPDATA%\Zenit`.
+
+Die installierte Version speichert immer in `%LOCALAPPDATA%\Zenit`. Von der portablen Version wechseln: Liegen deine Daten in `%LOCALAPPDATA%\Zenit`, übernimmt der Installer sie direkt. Liegen sie in einem Ordner `Zenit-Daten` neben der EXE: dort Einstellungen → Daten & Sicherung → «Sicherung speichern», danach in der installierten Version «Wiederherstellen».
+
+**SmartScreen:** Beim ersten Start des Downloads kann Windows «Der Computer wurde durch Windows geschützt» anzeigen, weil Zenit nicht mit einem gekauften Zertifikat signiert ist → «Weitere Informationen» → «Trotzdem ausführen». Danach kommt die Warnung nicht wieder, und automatische Updates laufen ohne Warnung.
 
 ## Funktionen
 
@@ -32,7 +37,7 @@ Die Daten liegen im Ordner `Zenit-Daten` neben der EXE, bzw. in `%LOCALAPPDATA%\
 
 - Alle Daten verschlüsselt (AES-256-GCM, Schlüssel per scrypt aus deinem Passwort), optional an das Windows-Konto gebunden
 - Keine Konten, keine Cloud von uns, keine Telemetrie – Verbindungen nur direkt zu Google, Microsoft, Apple, deinen eigenen Servern und GitHub (Updates)
-- Jede Version enthält `zenit-update.json` (Version, Grösse, SHA-256 der EXEs) und `zenit-update.json.sig` (Ed25519-Signatur). Zenit installiert ein Update nur, wenn die Signatur zum eingebauten Schlüssel passt, die Version neuer ist und die EXE exakt dem Manifest entspricht.
+- Jede Version enthält `zenit-update.json` (Version, Grösse, SHA-256 der EXEs und Installer) und `zenit-update.json.sig` (Ed25519-Signatur). Zenit installiert ein Update nur, wenn die Signatur zum eingebauten Schlüssel passt, die Version neuer ist und die heruntergeladene Datei exakt dem Manifest entspricht.
 
 Öffentlicher Schlüssel (Ed25519):
 ```
